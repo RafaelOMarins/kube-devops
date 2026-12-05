@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-configmap
+data:
+  app_name: "web"
+  app_env: "production"
+  index.html:
+    <html>
+      <head>
+        <title>Welcome to Web Application</title>
+      </head>
+      <body>
+        <h1>Welcome to Web Application</h1>
+        <p>This is a sample web application running in Kubernetes.</p>
+      </body>
+    </html>
+
+# Definir onde o arquivo index.html será montado no contêiner

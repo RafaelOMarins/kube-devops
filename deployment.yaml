@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: web-deployment
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 5
+        env:
+        - name: app_name
+          valueFrom:
+            configMapKeyRef:
+              name: web-configmap
+              key: app_name
+        - name: app_env
+          valueFrom:
+            configMapKeyRef:
+              name: web-configmap
+              key: app_env
+        volumeMounts:
+        - name: web-content         
+          mountPath: /usr/share/nginx/html
+      volumes:
+      - name: web-content
+        configMap:  
+          name: web-configmap
+          items:
+          - key: index.html
+            path: index.html
